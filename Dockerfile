@@ -11,6 +11,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Копируем папку app/ внутрь контейнера в /app/app
 COPY app ./app
+# Обученная модель — отдельным слоем после зависимостей: обновляется чаще них
+COPY models/ ./models/
 
 # Не буферизовать stdout — иначе логи могут "застрять" и не попасть в docker logs
 ENV PYTHONUNBUFFERED=1
